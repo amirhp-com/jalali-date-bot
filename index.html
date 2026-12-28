@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jalali Date Bot: copy any date in Gregorian and Jalali</title>
+<meta name="description" content="A Telegram bot that copies today, or any day, as 2026-12-23 | 1405-10-02 with one tap.">
+<meta property="og:title" content="Jalali Date Bot">
+<meta property="og:description" content="Copy any date in Gregorian and Jalali with one tap, in Telegram.">
+<meta property="og:image" content="https://amirhp-com.github.io/jalali-date-bot/site/preview.png">
+<meta property="og:url" content="https://amirhp-com.github.io/jalali-date-bot/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://amirhp-com.github.io/jalali-date-bot/">
+<link rel="icon" href="site/icon.png">
+<link rel="stylesheet" href="site/style.css">
+<script type="module" src="site/page.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="site/icon.png" alt="" width="40" height="40">Jalali Date Bot</a>
+  <a href="https://github.com/amirhp-com/jalali-date-bot">Source on GitHub</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1>One day, both calendars, one tap to copy.</h1>
+      <p>A Telegram bot that gives you today as <code>2026-12-23 | 1405-10-02</code>. Step to the next or previous day and copy that one too.</p>
+      <a class="open" href="https://t.me/JalaliDateBot">Open @JalaliDateBot</a>
+    </div>
+
+    <div class="block" aria-label="Try it here">
+      <div class="binding" aria-hidden="true"></div>
+      <div class="leaf" id="leaf">
+        <p class="weekday" id="weekday" aria-live="polite">Wednesday</p>
+        <div class="faces">
+          <div class="face">
+            <span class="month" id="j-month">Dey 1405</span>
+            <span class="num" id="j-day">2</span>
+            <button class="copy" id="copy-j" type="button">1405-10-02</button>
+          </div>
+          <div class="face">
+            <span class="month" id="g-month">December 2026</span>
+            <span class="num" id="g-day">23</span>
+            <button class="copy" id="copy-g" type="button">2026-12-23</button>
+          </div>
+        </div>
+        <button class="copy both" id="copy-both" type="button">2026-12-23 | 1405-10-02</button>
+      </div>
+      <div class="steps">
+        <button id="prev" type="button">◀ Prev</button>
+        <button id="today" type="button">Today</button>
+        <button id="next" type="button">Next ▶</button>
+      </div>
+      <form id="jump">
+        <label for="date">Go to a date in either calendar</label>
+        <div><input id="date" placeholder="1405-10-02" autocomplete="off" aria-describedby="note"><button>Go</button></div>
+        <p id="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="use">
+    <h2>What to send the bot</h2>
+    <dl>
+      <div><dt>/today</dt><dd>Today’s date, by Tehran time.</dd></div>
+      <div><dt>2026-12-23</dt><dd>That day, with its Jalali date.</dd></div>
+      <div><dt>1405/10/02</dt><dd>The same day, from the Jalali side. Dashes, slashes and dots all work.</dd></div>
+      <div><dt lang="fa" dir="ltr">۱۴۰۵/۱۰/۰۲</dt><dd>Persian digits work too.</dd></div>
+    </dl>
+    <p>Dates from 1900 to 2100 are covered. The bot has no database, so it stores no messages, names or dates.</p>
+  </section>
+
+  <section class="own">
+    <h2>Run your own copy</h2>
+    <p>The bot runs on <a href="https://core.telegram.org/bots/serverless">Telegram Serverless</a>, so there is no server to rent. Create a bot in @BotFather, turn on Serverless for it, then:</p>
+<pre tabindex="0"><code>git clone https://github.com/amirhp-com/jalali-date-bot
+cd jalali-date-bot
+npm install
+npx tgcloud login
+npx tgcloud push</code></pre>
+  </section>
+</main>
+
+<footer>MIT licensed. Made by <a href="https://amirhp.com">AmirhpCom</a>.</footer>
+</body>
+</html>

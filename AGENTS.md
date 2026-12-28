@@ -5,6 +5,13 @@ This file is auto-loaded by Claude Code, Cursor, and similar tools — keep it s
 and true. For the full SDK reference (db, Bot API, fetch, tasks), see
 [docs/tgcloud-sdk.md](docs/tgcloud-sdk.md).
 
+## This bot
+
+@JalaliDateBot shows a day as `2026-12-23 | 1405-10-02` with copy and prev/next buttons.
+It has no database, so there is no `schema.js`. `tgcloud/lib/dates.js` must stay free of
+imports: the tests and the GitHub Pages home page (`index.html`, `site/`) load it too.
+Run `npm test` before `npx tgcloud push`.
+
 ## What this project is
 
 A **Telegram Mini App bot** running on Telegram's serverless platform. You write
